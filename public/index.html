@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">✅ TaskManager</div>
+      <div class="stats-bar">
+        <span class="stat" id="statTotal">Total: 0</span>
+        <span class="stat pending" id="statPending">Pending: 0</span>
+        <span class="stat done" id="statDone">Done: 0</span>
+        <span class="stat high" id="statHigh">High Priority: 0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Add Task Form ── -->
+    <section class="card form-card">
+      <h2>Add New Task</h2>
+      <form id="taskForm">
+        <div class="form-row">
+          <div class="form-group full">
+            <label for="title">Title <span class="req">*</span></label>
+            <input type="text" id="title" placeholder="What needs to be done?" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label for="description">Description</label>
+            <textarea id="description" rows="2" placeholder="Optional details..."></textarea>
+          </div>
+        </div>
+        <div class="form-row three">
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="general">General</option>
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="shopping">Shopping</option>
+              <option value="health">Health</option>
+              <option value="study">Study</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dueDate">Due Date</label>
+            <input type="date" id="dueDate" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Task</button>
+          <button type="button" class="btn btn-ghost" id="cancelEditBtn" style="display:none">Cancel</button>
+        </div>
+        <p class="form-error" id="formError"></p>
+      </form>
+    </section>
+
+    <!-- ── Filters ── -->
+    <section class="filters-bar">
+      <div class="filter-group">
+        <input type="text" id="searchInput" placeholder="🔍  Search tasks..." />
+      </div>
+      <div class="filter-group">
+        <select id="filterCategory">
+          <option value="all">All Categories</option>
+          <option value="general">General</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="shopping">Shopping</option>
+          <option value="health">Health</option>
+          <option value="study">Study</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <select id="filterStatus">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- ── Task List ── -->
+    <section class="task-list" id="taskList">
+      <div class="empty-state" id="emptyState">
+        <p>🗒️ No tasks yet. Add one above!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Edit Modal ── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h2>Edit Task</h2>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="form-group full">
+          <label>Title <span class="req">*</span></label>
+          <input type="text" id="editTitle" required />
+        </div>
+        <div class="form-group full">
+          <label>Description</label>
+          <textarea id="editDescription" rows="2"></textarea>
+        </div>
+        <div class="form-row three">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="editCategory">
+              <option value="general">General</option>
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="shopping">Shopping</option>
+              <option value="health">Health</option>
+              <option value="study">Study</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="editPriority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="editDueDate" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-ghost" id="closeModal">Cancel</button>
+        </div>
+        <p class="form-error" id="editError"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Delete Confirm Modal ── -->
+  <div class="modal-overlay" id="deleteOverlay">
+    <div class="modal small">
+      <h2>Delete Task?</h2>
+      <p id="deleteTaskTitle" class="delete-title"></p>
+      <p class="delete-warn">This action cannot be undone.</p>
+      <div class="form-actions">
+        <button class="btn btn-danger" id="confirmDeleteBtn">Yes, Delete</button>
+        <button class="btn btn-ghost" id="cancelDeleteBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
